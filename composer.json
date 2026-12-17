@@ -3,7 +3,7 @@
     "description": "The easiest way to send short message.",
     "type": "library",
     "require": {
-        "guzzlehttp/guzzle": "^7.0 || ^8.0",
+        "guzzlehttp/guzzle": "^7.19.1 || ^8.8.1",
         "php": ">=8.4",
         "ext-json": "*",
         "giggsey/libphonenumber-for-php": "^9.0"
