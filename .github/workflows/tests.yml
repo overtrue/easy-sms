@@ -9,8 +9,9 @@ jobs:
     phpunit:
         strategy:
             matrix:
-                php_version: [8.4, 8.5]
-                guzzle: ['^7.0', '^8.0']
+                php_version: ['8.4', '8.5', '8.6']
+                guzzle: ['^7.19.1', '^8.8.1']
+                dependencies: [lowest, highest]
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v2
@@ -22,6 +23,11 @@ jobs:
             - name: Install dependencies
               run: |
                   composer require --no-update "guzzlehttp/guzzle:${{ matrix.guzzle }}"
-                  composer install
+                  if [ '${{ matrix.dependencies }}' = 'lowest' ]; then
+                      composer update --prefer-lowest --prefer-stable --no-interaction
+                  else
+                      composer update --prefer-stable --no-interaction
+                  fi
+                  composer audit
             - name: PHPUnit check
               run: ./vendor/bin/phpunit --coverage-text
