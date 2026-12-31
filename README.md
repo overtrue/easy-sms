@@ -61,6 +61,7 @@
 - [电信天翼云](https://www.ctyun.cn/document/10020426/10021544)
 - [微趣云](https://sms.weiqucloud.com/)
 - [秒信短信平台](http://www.51miaoxin.com)
+- [Faraz SMS](https://farazsms.com)
 
 ## 环境需求
 
@@ -617,6 +618,18 @@ $easySms->send(18888888888, [
         'password' => '', //密码
         'gwid' => '', //网关ID
     ]
+```
+
+### [farazsms](https://docs.farazsms.com)
+
+短信内容使用 `content` 发送普通短信，或使用 `template` 和 `data` 发送模板/验证码短信。
+
+```php
+    'farazsms' => [
+        'api_key' => '', // Faraz SMS API Key (Api-Key header)
+        'line_number' => '+983000505', // Sender line number
+        'number_format' => 'english', // Optional: english or persian
+    ],
 ```
 
 ### [twilio](https://www.twilio.com)
